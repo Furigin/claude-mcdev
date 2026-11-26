@@ -1,0 +1,18 @@
+{
+  "name": "claude-mcdev",
+  "owner": {
+    "name": "Furigin",
+    "url": "https://github.com/Furigin"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for Minecraft modding"
+  },
+  "plugins": [
+    {
+      "name": "mcdev",
+      "source": "./mcdev",
+      "description": "Build, launch and live-test Minecraft NeoForge 26.x mods from Claude Code: in-game commands, screenshots, player input, GUI clicks, multiplayer, logs, plus a verified 26.x API cheat sheet",
+      "version": "1.0.0"
+    }
+  ]
+}

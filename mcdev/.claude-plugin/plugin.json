@@ -1,0 +1,10 @@
+{
+  "name": "mcdev",
+  "version": "1.0.0",
+  "description": "Build, launch and live-test Minecraft NeoForge 26.x mods from Claude Code: in-game commands, screenshots, player input, GUI clicks, multiplayer, logs, plus a verified 26.x API cheat sheet",
+  "author": { "name": "Furigin", "url": "https://github.com/Furigin" },
+  "homepage": "https://github.com/Furigin/claude-mcdev",
+  "repository": "https://github.com/Furigin/claude-mcdev",
+  "license": "MIT",
+  "keywords": ["minecraft", "neoforge", "modding", "mcp", "testing", "gamedev"]
+}

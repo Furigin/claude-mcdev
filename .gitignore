@@ -1,0 +1,9 @@
+# Gradle / build output of the agent mod
+mcdev/agent-mod/build/
+mcdev/agent-mod/.gradle/
+mcdev/agent-mod/run/
+# Python
+__pycache__/
+*.pyc
+# mcp_selftest output
+selftest-out/

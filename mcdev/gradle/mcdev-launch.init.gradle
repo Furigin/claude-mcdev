@@ -1,0 +1,41 @@
+// Init-скрипт плагина mcdev: подключается как `gradle -I mcdev-launch.init.gradle mcdevDumpLaunch`.
+// Добавляет в любой проект на ModDevGradle задачу, которая выгружает ГОТОВЫЕ командные строки
+// всех run-задач (runClient, runServer, свои клиенты) в build/mcdev-launch.json.
+// По ним MCP-сервер mcdev запускает java напрямую — с любым ником, папкой игры и доп. модами,
+// сколько угодно экземпляров одновременно (два Gradle-запуска в одном проекте не уживаются).
+allprojects {
+    plugins.withId('net.neoforged.moddev') {
+        tasks.register('mcdevDumpLaunch') {
+            group = 'mcdev'
+            description = 'Выгружает командные строки run-задач в build/mcdev-launch.json'
+            notCompatibleWithConfigurationCache('читает внутренности JavaExec')
+            def runTasks = tasks.matching { it.name.startsWith('run') && it.class.name.contains('RunGameTask') }
+            // Всё, что нужно run-задачам (prepare*Run, classes, ресурсы), но не сам запуск
+            dependsOn {
+                runTasks.collect { t -> t.taskDependencies.getDependencies(t) }.flatten()
+            }
+            doLast {
+                def out = [:]
+                runTasks.each { t ->
+                    try {
+                        out[t.name] = [
+                                exe : t.javaLauncher.get().executablePath.asFile.absolutePath,
+                                jvm : t.allJvmArgs,
+                                main: t.mainClass.get(),
+                                args: t.args,
+                                cp  : t.classpathProvider.files.collect { it.absolutePath },
+                                env : t.environmentProperty.get(),
+                                dir : t.gameDirectory.get().asFile.absolutePath,
+                        ]
+                    } catch (Exception e) {
+                        out[t.name] = [error: e.toString()]
+                    }
+                }
+                def f = project.layout.buildDirectory.file('mcdev-launch.json').get().asFile
+                f.parentFile.mkdirs()
+                f.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(out)), 'UTF-8')
+                println "mcdev: записано ${f}"
+            }
+        }
+    }
+}

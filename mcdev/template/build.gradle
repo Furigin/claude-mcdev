@@ -1,0 +1,97 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+repositories {
+    // Нужен для оффлайн-кэша, когда версию NeoForge перекрывают -Pneo_version=...
+    mavenCentral()
+}
+
+base {
+    archivesName = mod_id
+}
+
+// Mojang поставляет игрокам Java 25 в 26.2 — мод целится в Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            // Быстрый вход в мир без плагина mcdev: gradle runClient -Pworld=McTest
+            if (project.hasProperty('world')) {
+                programArguments.addAll '--quickPlaySingleplayer', project.property('world').toString()
+            }
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+
+        configureEach {
+            // INFO, а не DEBUG: DEBUG заливает старт десятками тысяч строк
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// Мягкие зависимости на соседние моды: положить jar в libs/ (не в git) и раскомментировать.
+// Для dev-запуска тот же jar передаётся в mc_launch через extra_mods (или кладётся в run/mods).
+dependencies {
+    // compileOnly files('libs/fxparticles.jar')
+}
+
+// Подстановка свойств из gradle.properties в шаблон neoforge.mods.toml
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+    // Шаблон в UTF-8 (русские комментарии и описание) — без этого Groovy читает его в cp1251 и падает
+    filteringCharset = 'UTF-8'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Dev-код (автотесты, отладочные команды) живёт в пакете dev и в релизный jar не попадает
+tasks.named('jar', Jar) {
+    exclude '__PKGPATH__/dev/**'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
