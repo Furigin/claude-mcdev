@@ -1,0 +1,35 @@
+# Метаданные мода для загрузчика NeoForge (FML).
+# Значения в фигурных скобках подставляет gradle-таск generateModMetadata из gradle.properties
+# (Groovy-шаблон: в комментариях нельзя писать знак доллара с фигурной скобкой).
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="__AUTHOR__"
+description='''
+__DESCRIPTION__
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Мягкая зависимость (пример):
+# [[dependencies.${mod_id}]]
+#     modId="fxparticles"
+#     type="optional"
+#     versionRange="[1.2.0,)"
+#     ordering="AFTER"
+#     side="BOTH"

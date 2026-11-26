@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Furigin"
+description='''
+Dev-only агент для Claude Code: локальный HTTP-пульт (127.0.0.1) внутри
+запущенного клиента или сервера — команды с выводом, скриншоты, состояние,
+эмуляция ввода, клики по GUI. НЕ ставить на боевой сервер и игрокам.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.2.0-beta,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

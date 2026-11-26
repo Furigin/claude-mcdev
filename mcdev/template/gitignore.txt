@@ -1,0 +1,54 @@
+### Gradle ###
+.gradle
+build/
+# Jar соседних модов для compileOnly — не распространяем через git
+libs/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Minecraft Modding ###
+# Декомпилированные исходники Minecraft+NeoForge для grep-поиска (см. CLAUDE.md) —
+# junction на ~/.mcdev/sources/<версия> (инструмент mc_sources), в git им не место
+mc-sources/
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+# Кэш python-скриптов из tools/
+__pycache__/
+
+### mcdev ###
+# Папки экземпляров плагина mcdev (второй клиент, сборка сервера) и отчёты прогонов
+run-mcdev/
+run-modpack/
+selftest-out/
