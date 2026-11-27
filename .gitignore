@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 # mcp_selftest output
 selftest-out/
+
+# Packaged skills for marketplaces
+dist/
